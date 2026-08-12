@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Re:PING — Offline</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #FFFDFE;
+      color: #202124;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .logo-wrapper {
+      margin-bottom: 1.5rem;
+    }
+    .logo-wrapper img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #D85C9D;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      font-size: 0.875rem;
+      color: #77757A;
+      line-height: 1.6;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1.25rem;
+      background: linear-gradient(135deg, #F3A4D0 0%, #B9A7F8 100%);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #202124;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #F3A4D0;
+      background: transparent;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #D85C9D;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #F3A4D0;
+      color: #202124;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-wrapper">
+    <img src="/logo.png" alt="Re:PING Logo" />
+  </div>
+  <h1>Re:PING</h1>
+  <p>Anda sedang offline. Periksa koneksi internet Anda dan coba lagi.</p>
+  <span class="badge">🔌 Tidak Ada Koneksi</span>
+  <button onclick="window.location.reload()">🔄 Coba Lagi</button>
+</body>
+</html>

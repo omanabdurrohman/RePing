@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-main: #F8F7F4;
+  --surface-white: #FFFFFF;
+  --primary-pink: #F3A4D0;
+  --primary-pink-dark: #D85C9D;
+  --lavender: #B9A7F8;
+  --soft-blue: #9FC7FF;
+  --soft-yellow: #FFD36A;
+  --mint: #A8E3C1;
+  --peach: #FFC29D;
+  --text-primary: #202124;
+  --text-secondary: #77757A;
+  --border-color: #EAE7E3;
+}
+
+.dark {
+  --bg-main: #121316;
+  --surface-white: #1D1E24;
+  --primary-pink: #F3A4D0;
+  --primary-pink-dark: #F3A4D0;
+  --lavender: #B9A7F8;
+  --soft-blue: #9FC7FF;
+  --soft-yellow: #FFD36A;
+  --mint: #A8E3C1;
+  --peach: #FFC29D;
+  --text-primary: #F3F4F6;
+  --text-secondary: #A0A4B0;
+  --border-color: #2E313A;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dark Mode Comprehensive Structural Overrides */
+.dark body {
+  background-color: #121316 !important;
+  color: #F3F4F6 !important;
+}
+
+.dark aside,
+.dark header,
+.dark nav,
+.dark footer {
+  background-color: #1A1B20 !important;
+  border-color: #2E313A !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #24262E !important;
+  border-color: #383B46 !important;
+  color: #F3F4F6 !important;
+}
+
+.dark button:not(.bg-gradient-pink-lavender):not(.bg-primary-dark):not(.bg-status-danger) {
+  border-color: #383B46;
+}
+
+.dark .bg-white {
+  background-color: #1D1E24 !important;
+  border-color: #2E313A !important;
+  color: #F3F4F6 !important;
+}
+
+.dark .bg-background {
+  background-color: #141519 !important;
+}
+
+.dark .border-borderColor {
+  border-color: #2E313A !important;
+}
+
+.dark .text-text-primary {
+  color: #F3F4F6 !important;
+}
+
+.dark .text-text-secondary {
+  color: #9CA3AF !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EAE7E3;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2E313A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D8D4CE;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3E424E;
+}
+
+/* Gradient Classes */
+.bg-gradient-pink-lavender {
+  background: linear-gradient(135deg, #F3A4D0 0%, #B9A7F8 100%);
+}
+
+.dark .bg-gradient-pink-lavender {
+  background: linear-gradient(135deg, #3A2035 0%, #2A2048 100%);
+  color: #F3F4F6 !important;
+}
+
+.bg-gradient-peach-pink {
+  background: linear-gradient(135deg, #FFC29D 0%, #F3A4D0 100%);
+}
+
+.dark .bg-gradient-peach-pink {
+  background: linear-gradient(135deg, #3D291F 0%, #3A2035 100%);
+  color: #F3F4F6 !important;
+}
+
+.bg-gradient-lavender-blue {
+  background: linear-gradient(135deg, #B9A7F8 0%, #9FC7FF 100%);
+}
+
+.dark .bg-gradient-lavender-blue {
+  background: linear-gradient(135deg, #2A2048 0%, #1A2840 100%);
+  color: #F3F4F6 !important;
+}
+
+.bg-gradient-yellow-peach {
+  background: linear-gradient(135deg, #FFD36A 0%, #FFC29D 100%);
+}
+
+.dark .bg-gradient-yellow-peach {
+  background: linear-gradient(135deg, #382E16 0%, #3D291F 100%);
+  color: #F3F4F6 !important;
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #D85C9D 0%, #8E71F3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Touch Target Minimum */
+.min-touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* PWA / Mobile Safe-Area Utilities */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Fix for PWA standalone mode */
+@media (display-mode: standalone) {
+  body {
+    /* Prevent overscroll / bounce on iOS */
+    overscroll-behavior: none;
+  }
+}
+
+/* Mobile: prevent horizontal overflow globally */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Responsive table wrapper */
+.table-scroll-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 18px;
+  border: 1px solid #EAE7E3;
+}
+
+.dark .table-scroll-container {
+  border-color: #2E313A;
+}
+
+/* Keyboard-safe scrollable forms on mobile */
+@supports (height: 100dvh) {
+  .min-h-screen {
+    min-height: 100dvh;
+  }
+}
+
