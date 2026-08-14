@@ -323,15 +323,32 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        {/* Login Footer Link */}
-        <div className="text-center text-xs font-semibold text-text-secondary pt-2 border-t border-borderColor">
-          Sudah punya akun?{" "}
-          <Link
-            href="/login"
-            className="text-primary-dark font-extrabold hover:underline"
-          >
-            Masuk Ke Akun
-          </Link>
+        {/* Login & Privacy Policy Footer Links */}
+        <div className="text-center text-xs font-semibold text-text-secondary pt-2 border-t border-borderColor flex flex-col gap-1.5">
+          <div>
+            Sudah punya akun?{" "}
+            <Link
+              href="/login"
+              className="text-primary-dark font-extrabold hover:underline"
+            >
+              Masuk Ke Akun
+            </Link>
+          </div>
+          <div className="text-[11px] text-text-muted flex items-center justify-center gap-2">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-primary-dark hover:underline transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link
+              href="/terms"
+              className="hover:text-primary-dark hover:underline transition-colors"
+            >
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </div>

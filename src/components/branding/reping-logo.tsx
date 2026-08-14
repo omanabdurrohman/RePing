@@ -38,7 +38,7 @@ export const RePingLogo: React.FC<RePingLogoProps> = ({
     >
       {/* 1. ICON LOGO (Exact asset, 40px default, object-fit contain, shrink-0) */}
       <img
-        src="/Untitled-1.png"
+        src="/logo.png"
         alt="Re:PING"
         className="shrink-0 block object-contain"
         style={{

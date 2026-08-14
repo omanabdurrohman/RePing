@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
@@ -45,69 +45,72 @@ export default function LoginPage() {
   const [showGoogleModal, setShowGoogleModal] = useState(false);
 
   // Handle Google Credential Response from GIS
-  const handleGoogleCredentialResponse = async (response: any) => {
-    if (!response || !response.credential) {
-      setMascotState("error");
-      setErrorMessage("Gagal menerima ID Token dari Google.");
-      return;
-    }
-
-    setIsSubmitting(true);
-    setMascotState("email_focus");
-    setErrorMessage(null);
-
-    try {
-      // 1. Send ID Token to server-side verification endpoint
-      const res = await fetch("/api/auth/google", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ credential: response.credential }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success || !data.googleUser) {
-        setIsSubmitting(false);
+  const handleGoogleCredentialResponse = useCallback(
+    async (response: any) => {
+      if (!response || !response.credential) {
         setMascotState("error");
-        setErrorMessage(
-          data.message || "Gagal memverifikasi token Google di server."
-        );
+        setErrorMessage("Gagal menerima ID Token dari Google.");
         return;
       }
 
-      // 2. Perform account matching / linking in reping_admins
-      const loginRes = loginGoogleUser(data.googleUser);
+      setIsSubmitting(true);
+      setMascotState("email_focus");
+      setErrorMessage(null);
 
-      if (loginRes.success && loginRes.user) {
-        setMascotState("success");
-        setSuccessMessage(
-          `Selamat datang, ${loginRes.user.nama}! Berhasil masuk dengan Google.`
-        );
+      try {
+        // 1. Send ID Token to server-side verification endpoint
+        const res = await fetch("/api/auth/google", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ credential: response.credential }),
+        });
 
-        setTimeout(() => {
-          router.push("/dashboard");
-        }, 1000);
-      } else {
+        const data = await res.json();
+
+        if (!res.ok || !data.success || !data.googleUser) {
+          setIsSubmitting(false);
+          setMascotState("error");
+          setErrorMessage(
+            data.message || "Gagal memverifikasi token Google di server."
+          );
+          return;
+        }
+
+        // 2. Perform account matching / linking in reping_admins
+        const loginRes = loginGoogleUser(data.googleUser);
+
+        if (loginRes.success && loginRes.user) {
+          setMascotState("success");
+          setSuccessMessage(
+            `Selamat datang, ${loginRes.user.nama}! Berhasil masuk dengan Google.`
+          );
+
+          setTimeout(() => {
+            router.push("/dashboard");
+          }, 1000);
+        } else {
+          setIsSubmitting(false);
+          setMascotState("error");
+          setErrorMessage(
+            loginRes.message || "Gagal memproses akun Google pada sistem Re:PING."
+          );
+        }
+      } catch (err) {
+        console.error("Error Google Auth:", err);
         setIsSubmitting(false);
         setMascotState("error");
         setErrorMessage(
-          loginRes.message || "Gagal memproses akun Google pada sistem Re:PING."
+          "Terjadi kesalahan koneksi saat login dengan Google. Silakan coba lagi."
         );
       }
-    } catch (err) {
-      console.error("Error Google Auth:", err);
-      setIsSubmitting(false);
-      setMascotState("error");
-      setErrorMessage(
-        "Terjadi kesalahan koneksi saat login dengan Google. Silakan coba lagi."
-      );
-    }
-  };
+    },
+    [router]
+  );
 
   // Initialize Google Identity Services (GIS)
-  const initGoogleGIS = () => {
+  const initGoogleGIS = useCallback(() => {
     const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
     if (
       typeof window !== "undefined" &&
@@ -137,7 +140,7 @@ export default function LoginPage() {
         console.error("GIS initialization error:", e);
       }
     }
-  };
+  }, [handleGoogleCredentialResponse]);
 
   useEffect(() => {
     const session = getCurrentSession();
@@ -146,7 +149,7 @@ export default function LoginPage() {
       return;
     }
     initGoogleGIS();
-  }, [router]);
+  }, [router, initGoogleGIS]);
 
   // Password Input Change Handler
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -431,15 +434,32 @@ export default function LoginPage() {
           <div ref={googleBtnRef} className="hidden" />
         </div>
 
-        {/* Register Footer Link */}
-        <div className="text-center text-xs font-semibold text-text-secondary pt-2 border-t border-borderColor">
-          Belum punya akun?{" "}
-          <Link
-            href="/register"
-            className="text-primary-dark font-extrabold hover:underline"
-          >
-            Buat Akun Baru
-          </Link>
+        {/* Register & Privacy Policy Footer Links */}
+        <div className="text-center text-xs font-semibold text-text-secondary pt-2 border-t border-borderColor flex flex-col gap-1.5">
+          <div>
+            Belum punya akun?{" "}
+            <Link
+              href="/register"
+              className="text-primary-dark font-extrabold hover:underline"
+            >
+              Buat Akun Baru
+            </Link>
+          </div>
+          <div className="text-[11px] text-text-muted flex items-center justify-center gap-2">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-primary-dark hover:underline transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link
+              href="/terms"
+              className="hover:text-primary-dark hover:underline transition-colors"
+            >
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
 
